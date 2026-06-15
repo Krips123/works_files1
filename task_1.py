@@ -1,18 +1,25 @@
-import requests
+file = open("resource/input.txt", "r", encoding="utf-8")
 
-def check_sites():
-    urls = [
-        "https://github.com/",
-        "https://www.binance.com/en",
-    ]
+lines = file.readlines()
 
-    result = ""
+file.close()
 
-    for url in urls:
-        try:
-            r = requests.get(url)
-            result += f"{url} - {r.status_code}\n"
-        except:
-            result += f"{url} - ошибка\n"
+line_count = 0
+word_count = 0
 
-    return result
+for line in lines:
+    line_count = line_count + 1
+
+    words = line.split()
+
+    for word in words:
+        word_count = word_count + 1
+
+result = open("resource/statistics.txt", "w", encoding="utf-8")
+
+result.write("Количество строк: " + str(line_count) + "\n")
+result.write("Количество слов: " + str(word_count))
+
+result.close()
+
+print("Готово")
